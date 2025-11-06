@@ -1,14 +1,14 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
+use zed_extension_api::{self as zed};
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+struct RefSignExtension;
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
+impl zed::Extension for RefSignExtension {
+    fn new() -> Self
+    where
+        Self: Sized,
+    {
+        todo!()
     }
 }
+
+zed::register_extension!(RefSignExtension);
